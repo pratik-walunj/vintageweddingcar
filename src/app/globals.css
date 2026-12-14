@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-gold: #c6a46a;
+  --color-gold-muted: #a88a55;
+  /* Darkened gold for small text on ivory. The brand golds fall below 4.5:1 there. */
+  --color-gold-ink: #7a5f34;
+  --color-ivory: #faf7f0;
+  --color-cream: #fffdf8;
+  --color-charcoal: #191919;
+  --color-beige: #e9e0d1;
+  --color-stone: #5b554b;
+  --color-error: #9b2c1f;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --text-hero: clamp(2.9rem, 6.6vw, 6.5rem);
+  --text-hero--line-height: 0.98;
+  --text-title: clamp(2.35rem, 4.6vw, 4.25rem);
+  --text-title--line-height: 1.04;
+  --text-heading: clamp(1.7rem, 2.5vw, 2.4rem);
+  --text-heading--line-height: 1.14;
+
+  --radius-card: 1.9rem;
+  --shadow-card: 0 1px 2px rgb(25 25 25 / 0.04), 0 18px 44px -28px rgb(25 25 25 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(25 25 25 / 0.05), 0 36px 64px -32px rgb(25 25 25 / 0.42);
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-nav: 0 0 0 1px rgb(25 25 25 / 0.06), 0 18px 40px -22px rgb(25 25 25 / 0.4);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-charcoal);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-muted);
+    outline-offset: 4px;
+  }
+
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+}
+
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 88rem;
+  padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
+}
+
+@utility section-y {
+  padding-block: clamp(4.5rem, 9vw, 9rem);
+}
+
+/* White raised surface used by cars, features, questions and the form. */
+@utility card {
+  border-radius: var(--radius-card);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+/* Full-width photo and dark sections, inset from the screen edge with round corners. */
+@utility panel {
+  margin-inline: clamp(0.5rem, 1.1vw, 1.25rem);
+  border-radius: clamp(1.75rem, 3.2vw, 3rem);
+  overflow: clip;
+}
+
+/* Form controls share one look across input, select and textarea. */
+@utility field {
+  width: 100%;
+  min-height: 3.4rem;
+  margin-top: 0.45rem;
+  border: 1px solid #958c7b;
+  border-radius: 1rem;
+  background: var(--color-cream);
+  padding: 0.75rem 1.1rem;
+  font-size: 1rem;
+  color: var(--color-charcoal);
+  transition: border-color 250ms;
+
+  &::placeholder {
+    color: #716a5e;
+  }
+  &:hover {
+    border-color: var(--color-charcoal);
+  }
+  &:focus {
+    outline: none;
+    border-color: var(--color-gold-ink);
+    box-shadow: 0 0 0 4px rgb(198 164 106 / 0.28);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+}
+
+/* Native select with a chevron that keeps clear of the rounded edge. */
+@layer base {
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23191919' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-position: right 1rem center !important;
+    background-repeat: no-repeat !important;
+    background-size: 1.2rem !important;
+    padding-right: 2.75rem !important;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* FAQ panels glide open where the browser supports it, and snap open elsewhere. */
+.faq {
+  interpolate-size: allow-keywords;
+}
+.faq::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size 450ms var(--ease-luxe),
+    opacity 450ms var(--ease-luxe),
+    content-visibility 450ms allow-discrete;
+}
+.faq[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
